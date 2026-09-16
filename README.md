@@ -132,7 +132,7 @@ Blast2GO [[6](#ref6)] is a user-friendly application for functional annotation. 
 - There is also an option to directly load the BLAST result files into the application.
 
 - You can run a GO mapping where it interfaces with the GO database and maps your
-  query sequences wwith relevant GO terms.
+  query sequences with relevant GO terms.
 
 - Next, you can also opt to run InterProScan to obtain the functional annotation for
   your sequences or directly use the run annotation option in the 'annot' menu.
@@ -146,7 +146,7 @@ Blast2GO [[6](#ref6)] is a user-friendly application for functional annotation. 
 
 ### 5. OrthoFinder
 
-OrthoFinder [[7](#ref7)]] is a widely used tool for ortholog identification. It identifies orthologous genes, and clusters them into orthogroups. These orthogroups are further analyzed to obtain gene and species trees. Gene duplication events are also reported using both these trees. The method is scalable to a large number of genomes. It helps in large scale comparative genomics across species and provides detailed statistics and summary of the results. 
+OrthoFinder [[7](#ref7)] is a widely used tool for ortholog identification. It identifies orthologous genes, and clusters them into orthogroups. These orthogroups are further analyzed to obtain gene and species trees. Gene duplication events are also reported using both these trees. The method is scalable to a large number of genomes. It helps in large scale comparative genomics across species and provides detailed statistics and summary of the results. 
 
 **Installation:**
 
@@ -263,11 +263,11 @@ cd /path/to/destination/folder
 
 # download Nextflow
     
-curl -s https://get.Nextflow.io | bash
+curl -s https://get.nextflow.io | bash
 
 # make Nextflow executable
 
-chmod +x Nextflow
+chmod +x nextflow
 
 # If you are working on a UNIX-based system like Linux, update the bashrc file with the
   path of the destination folder containing the Nextflow executable as follows:
@@ -308,7 +308,7 @@ installation guide https://docs.docker.com/engine/install/
 
 # Test run of FastOMA using the Nextflow docker profile
 
-Nextflow run FastOMA.nf -profile docker \
+nextflow run FastOMA.nf -profile docker \
     --container_version "sha-$(git rev-list --max-count=1 --abbrev-commit HEAD)" \
     --input testdata/in_folder \
     --output_folder /path/to/output/folder/sample_fastoma_test
@@ -409,7 +409,7 @@ cd /path/to/folder
 
 # Fetch the latest DIAMOND tar ball
 
-wget http://github.com/bbuchfink/diamond/releases/download/v2.1.18/diamond-linux64.tar.gz
+wget https://github.com/bbuchfink/diamond/releases/download/v2.2.7/diamond-linux64.tar.gz
 
 # Decompress the tar ball
 
@@ -436,7 +436,7 @@ tar xzf diamond-linux64.tar.gz
 
 ### 10. MAFFT
 
-MAFFT [[12](#ref12)] [[13](#ref13)] is a popular alignment tool for multiple sequence alignment (MSA). Being based on a fast Fourier transform method, it is a fast tool forMSA. It offers a number of modes and algorithms for MSA that can be tweaked according to the objective in hand, and the nature of the sequences. MAFFT is availbale as an online server as well as a standalone tool, but the latter is recommended for its ability to process a large number of sequences.
+MAFFT [[12](#ref12)] [[13](#ref13)] is a popular alignment tool for multiple sequence alignment (MSA). Being based on a fast Fourier transform method, it is a fast tool for MSA. It offers a number of modes and algorithms for MSA that can be tweaked according to the objective in hand, and the nature of the sequences. MAFFT is availbale as an online server as well as a standalone tool, but the latter is recommended for its ability to process a large number of sequences.
 
 **MAFFT installation:**
 
@@ -471,7 +471,7 @@ mafft --globalpair --maxiterate 1000 --amino sample.fasta > sample.aln
 
 ### 11. Muscle5
 
-Muscle5 [[14](#ref14)] is another orthogonal approach for multiple sequence alignment. Muscle5 is a major update of the original Muscle tool, and is more accurate, faster and much more scalable. It is reported to be approximately 20-30% more accurate than MAFFT. It is also available as an online server and a standalone software.
+Muscle5 [[14](#ref14)] is another orthogonal approach for multiple sequence alignment. Muscle5 is a major update of the original Muscle tool, and is more accurate, faster and much more scalable. It is also available as an online server and a standalone software.
 
 **Muscle5 installation:**
 
@@ -576,9 +576,13 @@ FastTree [[16](#ref16)]], as the name suggests is a tree building tool that can 
 
 cd /path/to/folder
 
-# Fetch the FastTree executable
+# Fetch the FastTree 
 
 wget http://www.microbesonline.org/fasttree/FastTree
+
+# Make FastTree executable
+
+chmod +x FastTree
 
 ```
 
@@ -587,8 +591,7 @@ wget http://www.microbesonline.org/fasttree/FastTree
 ```
 ./FastTree -nopr -wag sample_trimmed.aln > sample.nwk
 
-- The -nopr flag makes the program assume same evolutionary rate for all sites,
-  reducing the computational time but compromising on the accuracy
+- The -nopr flag suppresses progress indicator
 
 - The -wag is a protein substitution model.
 FastTree offers other models as well that can be found by using the ./FastTree -h command
@@ -633,7 +636,7 @@ python -m jcvi.formats.gff bed --type=mRNA --key=Name --primary_only sampleB.gff
 # Reformat the input FASTA files
 
 python -m jcvi.formats.fasta format sampleA.cds.fa.gz sampleA.cds
-python -m jcvi.formats.fasta format sampleB.fa.gz sampleB.cds
+python -m jcvi.formats.fasta format sampleB.cds.fa.gz sampleB.cds
 
 ```
 
@@ -717,7 +720,7 @@ python -m jcvi.graphics.karyotype seqids layout
 - After the pairwise synteny step, for a microsyteny visualization, a blocks file needs
   to be obtained.
 
-# Obtain blocks file for miscrosynteny
+# Obtain blocks file for microsynteny
 
 python -m jcvi.compara.synteny mcscan sampleA.sampleB sampleA.sampleB.lifted.anchors \
 --iter=1 -o sampleA.sampleB.i1.blocks
@@ -805,13 +808,13 @@ conda deactivate
 
 #### Dali server
 
-Dali is a popular webserver [[19](#ref19)] used for finding protein homologs based on protein structure search against databases like the AlphaFoldDB and PDB. It offers three main options - (i) Comparing a query protein structure against the PDB, PDB25 or the AlphaFoldDB databases, (ii) Pairwise structure comparison amongst the user given list of protein structures that allows a maximum of 10 structures per job, (iii) All against all protein structure comparison amongst the user given list of prorein structures that allows a maximum of 64 structures per job. For all these options, the input needs to be the PDB identifier of the query protein(s) along with the chain identifier. PDB identifiers based on key word search can be accessed at http://www.rcsb.org/. The chain identifier denotes the chains in a protein structure and must be given along with the PDB identifier while submitting your job on the Dali server. While Dali is versatile, the web server is limited by the number of protein structures that can be analyzed concurrently. 
+Dali is a popular webserver [[19](#ref19)] used for finding protein homologs based on protein structure search against databases like the AlphaFoldDB and PDB. It offers three main options - (i) Comparing a query protein structure against the PDB, PDB25 or the AlphaFoldDB databases, (ii) Pairwise structure comparison amongst the user given list of protein structures that allows a maximum of 10 structures per job, (iii) All against all protein structure comparison amongst the user given list of protein structures that allows a maximum of 64 structures per job. For all these options, the input needs to be the PDB identifier of the query protein(s) along with the chain identifier. PDB identifiers based on key word search can be accessed at http://www.rcsb.org/. The chain identifier denotes the chains in a protein structure and must be given along with the PDB identifier while submitting your job on the Dali server. While Dali is versatile, the web server is limited by the number of protein structures that can be analyzed concurrently. 
 
 **Official documentation:** http://ekhidna2.biocenter.helsinki.fi/dali/DaliTutorial.pdf
 
 #### DaliLite.v5 standalone software
 
-To overcome the input limitations of the Dali server, DaliLite.v5 [https://doi.org/10.1093/bioinformatics/btz536] a standalone software is available.
+To overcome the input limitations of the Dali server, DaliLite.v5, a standalone software is available.
 
 **DaliLite.v5 installation:**
 
@@ -848,7 +851,7 @@ make
 - The DaliLite software needs the PDB file format to be converted into an internal format that
   DaliLite accepts. This is achieved with the import.pl script. The user's private protein
   file can be used when going for pairwise or all against all searches. But in case of database
-  search, the public database structure fields must be mirrored and converted to the required
+  search, the public database structure files must be mirrored and converted to the required
   format using the import.pl script.
 
 # Import private protein structure files
@@ -908,7 +911,7 @@ makeblastdb -in pdb.fasta -out /path/to/folder/pdb.blast -dbtype prot
 
 Foldseek [[20](#ref20)] is a fast structural alignment tool that is available as a server as well as a standalone tool. It is capable of ultra-sensitive searches using protein sequences without the need for structure by leveraging the accompanying protein language model ProstT5, which predicts Foldseek's structural alphabet directly from the sequence. This 'structural alphabet' is a descriptor of protein tertiary interactions and can be thought of as 3D interaction alphabet that can be used as a proxy for protein structural information while drastically reducing the computation times compared to the other protein structural alignment softwares.
 
-#### Foldseek server:
+#### Foldseek server
 
 Foldseek is available as a web server. It can be used to search a protein structure or FASTA sequence against the AlphaFoldDB and PDB in the order of seconds. Under the databases and search settings tab it provides options to select the databases to be searched against along with the mode that needs to be used for the structural alignment process. There is also an option to choose an iterative search process. Further, it offers more customization by providing option to choose the taxonomy class to filter the search to only those groups, helping optimize the computational time and the number of false positive results.
 
@@ -951,7 +954,7 @@ This should display the usage instructions for running foldseek
   light of their relevance to functional annotation.
 
 foldseek easy-search /path/to/query/structure/sample \
-/path/to/target/structures/database aln /path/to/tmp
+/path/to/target/structures/database sample_aln /path/to/tmp
 
 - The easy-search command above is a part of the easy workflows of foldseek. It enables
   structural search of simple single chain protein structure files or FASTA files against
@@ -1182,12 +1185,12 @@ shakunthalan/dupylicate:latest --gff /data/path/to/folder/sample.gff \
 
 | Research case study                                                                                      | Biological scenario                                                                                                  | Functional annotation approaches used                                    | Functional annotation tools applied                                                                                                                                                                                             |
 |----------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Functional annotation of polyploid wheat genome [[36](#ref36)]                                           | Polyploid genome sequence annotation                                                                                 | Phylogeny, expression analysis                                           | ENSEMBL Plants [[25](#ref25)], BLAST [[10](#ref10)], GENIE3 [[21](#ref21)], KnetMiner [[25](#ref25)]                                                                                                                            |
-| Functional analysis of orphan genes in Brassica rapa [[37](#ref37)]                                      | Orphan gene functional annotation                                                                                    | Domain-based search, sequence similarity approach, experimental analysis | CDD [[27](#ref27)], Pfam [[28](#ref28)], BLAST [[10](#ref10)], Overexpression analysis and CRISPR/ Cas9 [[36](#ref36)]                                                                                                          |
+| Functional annotation of polyploid wheat genome [[36](#ref36)]                                           | Polyploid genome sequence annotation                                                                                 | Phylogeny, expression analysis                                           | ENSEMBL Plants [[25](#ref25)], BLAST [[10](#ref10)], GENIE3 [[21](#ref21)], KnetMiner [[26](#ref26)]                                                                                                                            |
+| Functional analysis of orphan genes in Brassica rapa [[37](#ref37)]                                      | Orphan gene functional annotation                                                                                    | Domain-based search, sequence similarity approach, experimental analysis | CDD [[27](#ref27)], Pfam [[28](#ref28)], BLAST [[10](#ref10)], Overexpression analysis and CRISPR/ Cas9 [[38](#ref38)]                                                                                                          |
 | Comparative transcriptomic analysis of organ-specific genes in land plants [[39](#ref39)]                | Expression-based ortholog identification and functional grouping                                                     | Phylogeny, expression analysis                                           | OrthoFinder [[7](#ref7)], ETE3 [[29](#ref29)], Mercator4 [[2](#ref2)] [[3](#ref3)], CoNekT [[30](#ref30)]                                                                                                                       |
-| Identification and functional annotation of horizontally transferred genes in land plants [[40](#ref40)] | Xenolog functional annotation                                                                                        | Sequence similarity, Phylogeny                                           | BLAST [[10](#ref10)], IQ-TREE [[15](#ref15)], MrBayes [[31](#ref31)], EggNOG [[31](#ref31)]                                                                                                                                     |
-| Flavonol regulator evolution in Brassicaceae [[41](#ref41)]                                              | Functional annotation and evolutionary analysis of rapidly evolving/ lineage-specific gene family                    | Sequence similarity, Phylogeny, Synteny                                  | BLAST [[10](#ref10)], MAFFT [[12](#ref12)] [[13](#ref13)], FastTree [[16](#ref16)]], RAxML-NG [[33](#ref33)], Dendropy [[34](#ref34)], JCVI, iTOL [[35](#ref35)]                                                                |
-| Discovery of genes involved in withanolide biosynthesis [[42](#ref42)]                                   | Identifying genes encoding proteins involved in priorly known functions or enzymatic steps in a biosynthetic pathway | Sequence similarity, Phylogeny, Synteny, Expression analysis             | BLAST [[10](#ref10)], IQ-TREE [[15](#ref15)], JCVI [[17](#ref17)]                                                                                                                                                               |
+| Identification and functional annotation of horizontally transferred genes in land plants [[40](#ref40)] | Xenolog functional annotation                                                                                        | Sequence similarity, Phylogeny                                           | BLAST [[10](#ref10)], IQ-TREE [[15](#ref15)], MrBayes [[31](#ref31)], EggNOG [[32](#ref32)]                                                                                                                                     |
+| Flavonol regulator evolution in Brassicaceae [[41](#ref41)]                                              | Functional annotation and evolutionary analysis of rapidly evolving/ lineage-specific gene family                    | Sequence similarity, Phylogeny, Synteny                                  | BLAST [[10](#ref10)], MAFFT [[12](#ref12)] [[13](#ref13)], FastTree [[16](#ref16)]], RAxML-NG [[33](#ref33)], Dendropy [[34](#ref34)], JCVI [[17](#ref17)], iTOL [[35](#ref35)]                                                                |
+| Discovery of genes involved in withanolide biosynthesis [[42](#ref42)]                                   | Identifying genes encoding proteins involved in priorly known functions or enzymatic steps in a biosynthetic pathway | Sequence similarity, Phylogeny, Synteny             | BLAST [[10](#ref10)], IQ-TREE [[15](#ref15)], JCVI [[17](#ref17)]                                                                                                                                                               |
 | Functional analysis of flavonol synthase gene duplicates in Brassicaceae [[24](#ref24)]                  | Functional analysis of duplicated genes/ large gene family                                                           | Sequence similarity, Phylogeny, Synteny, Expression analysis             | DupyliCate [[24](#ref24)]<br> (uses DIAMOND [[11](#ref11)], FastTree [[16](#ref16)]], Dendropy [[34](#ref34)], in-built expression analysis and functional divergence assessment), IQ-TREE3 [[15](#ref15)], iTOL [[35](#ref35)] |
 | Structure-based protein function determination in plants [[43](#ref43)]                                  | Functional annotation of genes without sequence-based homologs                                                       | Structure                                                                | Foldseek [[20](#ref20)], InterProScan [[1](#ref1)]                                                                                                                                                                              |
 
@@ -1245,7 +1248,7 @@ shakunthalan/dupylicate:latest --gff /data/path/to/folder/sample.gff \
 [[17]](https://doi.org/10.1002/imt2.211) Tang, H. et al. JCVI: A versatile toolkit for comparative genomics analysis. iMeta 3, e211 (2024).
 
 <a id="ref18"></a>
-[[18]](https://doi.org/10.1093/nar/gkaf320) SOI: robust identification of orthologous synteny with the Orthology Index and broad applications in evolutionary genomics | Nucleic Acids Research | Oxford Academic. https://academic.oup.com/nar/article/53/7/gkaf320/8115929.
+[[18]](https://doi.org/10.1093/nar/gkaf320) Zhang, R.-G. et al. SOI: robust identification of orthologous synteny with the Orthology Index and broad applications in evolutionary genomics. Nucleic Acids Res 53, gkaf320 (2025).
 
 <a id="ref19"></a>
 [[19]](https://doi.org/10.1093/nar/gkac387) Holm, L. Dali server: structural unification of protein families. Nucleic Acids Res 50, W210–W215 (2022).
@@ -1254,13 +1257,13 @@ shakunthalan/dupylicate:latest --gff /data/path/to/folder/sample.gff \
 [[20]](https://doi.org/10.1038/s41587-023-01773-0) van Kempen, M. et al. Fast and accurate protein structure search with Foldseek. Nat Biotechnol 42, 243–246 (2024).
 
 <a id="ref21"></a>
-[[21]](https://doi.org/10.1371/journal.pone.0012776) Inferring Regulatory Networks from Expression Data Using Tree-Based Methods | PLOS One. https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0012776.
+[[21]](https://doi.org/10.1371/journal.pone.0012776) Huynh-Thu, V. A., Irrthum, A., Wehenkel, L. & Geurts, P. Inferring Regulatory Networks from Expression Data Using Tree-Based Methods. PLOS ONE 5, e12776 (2010).
 
 <a id="ref22"></a>
 [[22]](https://doi.org/10.1186/s12864-025-12061-3) Grünig, N. & Pucker, B. CoExpPhylo – a novel pipeline for biosynthesis gene discovery. BMC Genomics 26, 807 (2025).
 
 <a id="ref23"></a>
-[[23]](https://doi.org/10.1371/journal.pone.0294342) KIPEs3: Automatic annotation of biosynthesis pathways | PLOS One. https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0294342.
+[[23]](https://doi.org/10.1371/journal.pone.0294342) Rempel, A., Choudhary, N. & Pucker, B. KIPEs3: Automatic annotation of biosynthesis pathways. PLOS ONE 18, e0294342 (2023).
 
 <a id="ref24"></a>
 [[24]](https://doi.org/10.1038/s41598-026-55350-x) Natarajan, S. & Pucker, B. DupyliCate: mining, classifying, and characterizing gene duplications. Sci Rep 16, 16557 (2026).
@@ -1323,8 +1326,6 @@ shakunthalan/dupylicate:latest --gff /data/path/to/folder/sample.gff \
 
 <a id="ref43"></a>
 [[43]](https://doi.org/10.1093/plcell/koag022) Chen, J. et al. Structure-guided discovery of protein functions in plants. Plant Cell 38, koag022 (2026).
-
-[43] Chen, J. et al. Structure-guided discovery of protein functions in plants. Plant Cell 38, koag022 (2026).
  
 
 **If you have questions about plant genomics that were not answered by any of these resources, please feel free to get in touch with the [Plant Biotechnology and Biotechnology](https://www.izmb.uni-bonn.de/en/pbb/contact) research group at the University of Bonn.**
