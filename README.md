@@ -167,7 +167,7 @@ python3 -m venv of3_env
 
 . of3_env/bin/activate
 
-# Insall the required dependencies with pip
+# Install the required dependencies with pip
 
 pip install .
 
@@ -248,29 +248,29 @@ FASTOMA [[9](#ref9)] is another ortholog finding tool that combines ultrafast ho
 
 **Installing pre-requisites:**
 
-- FastOMA is a nextflow-based pipleine. nextflow needs Java 17 or above to be installed.
+- FastOMA is a Nextflow-based pipeline. Nextflow needs Java 17 or above to be installed.
 
 - Java 17 can be installed with
   ```
   sudo apt install openjdk-17-jdk
   ```
-- Next nextflow needs to be installed for FastOMA to work and the steps to install it are as follows:
+- Next Nextflow needs to be installed for FastOMA to work and the steps to install it are as follows:
  
 ```
 # move to the desired destination folder
 
 cd /path/to/destination/folder
 
-# download nextflow
+# download Nextflow
     
-curl -s https://get.nextflow.io | bash
+curl -s https://get.Nextflow.io | bash
 
-# make nextflow executable
+# make Nextflow executable
 
-chmod +x executable
+chmod +x Nextflow
 
 # If you are working on a UNIX-based system like Linux, update the bashrc file with the
-  path of the destination folder containing the nextflow executable as follows:
+  path of the destination folder containing the Nextflow executable as follows:
 
 nano ~/.bashrc
 
@@ -306,9 +306,9 @@ installation guide https://docs.docker.com/engine/install/
 **Running FastOMA:**
 ```
 
-# Test run of FastOMA using the nextflow docker profile
+# Test run of FastOMA using the Nextflow docker profile
 
-nextflow run FastOMA.nf -profile docker \
+Nextflow run FastOMA.nf -profile docker \
     --container_version "sha-$(git rev-list --max-count=1 --abbrev-commit HEAD)" \
     --input testdata/in_folder \
     --output_folder /path/to/output/folder/sample_fastoma_test
@@ -553,7 +553,7 @@ cd iqtree-3.0.1-Linux/bin
 
 - The different parameters in the above command are explained below:
 
-    m - MFP -> ModelFinder Plus (https://iqtree.github.io/doc/Substitution-Models)
+   -m MFP -> ModelFinder Plus (https://iqtree.github.io/doc/Substitution-Models)
     wsr -> write site rates
     alrt -> number of bootstrap replicates for SH-alrt test
     Shimodaira-Hasegawa approximate Likelihood Ratio Test -> how confident should you be
@@ -590,7 +590,7 @@ wget http://www.microbesonline.org/fasttree/FastTree
 - The -nopr flag makes the program assume same evolutionary rate for all sites,
   reducing the computational time but compromising on the accuracy
 
-- The -wag is a model suited for protein sequences.
+- The -wag is a protein substitution model.
 FastTree offers other models as well that can be found by using the ./FastTree -h command
 ```
 
@@ -906,7 +906,7 @@ makeblastdb -in pdb.fasta -out /path/to/folder/pdb.blast -dbtype prot
 
 ### 17. Foldseek
 
-Foldseek [[20](#ref20)] is a fast structural alignment tool that is available as a server as well as a standalone tool. It is capable of ultra-sensitive searches using protein sequences without the need for structure by leveraging language models. It relies on something called a 'structural alphabet' which is a descriptor of protein tertiary interactions and can be thought of as 3D interaction alphabet that can be used as a proxy for protein structural information while drastically reducing the computation times compared to the other protein structural alignment softwares.
+Foldseek [[20](#ref20)] is a fast structural alignment tool that is available as a server as well as a standalone tool. It is capable of ultra-sensitive searches using protein sequences without the need for structure by leveraging the accompanying protein language model ProstT5, which predicts Foldseek's structural alphabet directly from the sequence. This 'structural alphabet' is a descriptor of protein tertiary interactions and can be thought of as 3D interaction alphabet that can be used as a proxy for protein structural information while drastically reducing the computation times compared to the other protein structural alignment softwares.
 
 #### Foldseek server:
 
@@ -928,7 +928,7 @@ conda create -p /path/to/folder/foldseek
 
 # Install foldseek with conda
 
-conda install -p /vol/data/tools/foldseek -c conda-forge -c bioconda foldseek
+conda install -p /path/to/folder/foldseek -c conda-forge -c bioconda foldseek
 
 # Move to the bin folder of foldseek
 
